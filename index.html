@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidushi Agarwal | Cloud and DevOps portfolio</title>
+<meta name="claude:search" content="A premium pastel personal portfolio for a Cloud and DevOps engineer. Sections for home, about, projects, a live AWS failover simulation, skills, hackathons, a text-only certificates list with download links, experience and contact. Also called a developer portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: grey-white base, pastel lavender / blue / peach / sage washes, charcoal ink, Playfair headings with DM Sans body. Each section has its own wash, a numbered eyebrow and a rule. Orange is only a tiny accent. */
+:root{--bg:#F7F7F8;--bg2:#F1F1F3;--lav:#E8E5F7;--blue:#E1EEF6;--peach:#F6E6E0;--sage:#E6EDE5;--ink:#29292D;--muted:#66666E;--line:rgba(41,41,45,.13);--acc:#E4570F;--ok:#2F6B4C;--okbg:#DDEBE0;--okbar:#7FB99A;--bad:#B4483B;--badbg:#F6DDD6;--badbar:#D9776A;--lbg:#ECE9FA;--lbar:#9C93D9;--lfg:#51479E;--serif:'Manrope',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans)}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.02em;text-wrap:balance}p{margin:0}a{color:inherit}
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:72px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+button,select{font-family:var(--sans)}
+mark{background:linear-gradient(transparent 55%,rgba(225,238,246,.95) 55%);color:inherit;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* navigation */
+.top{position:sticky;top:0;z-index:30;background:rgba(247,247,248,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:var(--serif);font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.01em}.brand i{color:var(--acc);font-style:normal}
+.top nav{display:flex;gap:2px 22px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.top nav a:hover,.top nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+@media (max-width:980px){
+.burger{display:block}
+.top nav{position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;padding:8px 28px 18px;background:rgba(247,247,248,.97);border-bottom:1px solid var(--line);display:none}
+.top nav.open{display:flex}
+.top nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(41,41,45,.22)}
+.btn.sec{background:rgba(255,255,255,.6);color:var(--ink)}.btn.sec:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+.btn-dl{display:inline-block;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(41,41,45,.2)}
+.tlink{font-weight:700;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(41,41,45,.35);text-decoration-thickness:2px;text-underline-offset:4px}
+.tlink:hover{text-decoration-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 88px;background:radial-gradient(60% 70% at 8% 6%,var(--lav),transparent 62%),radial-gradient(50% 60% at 96% 4%,var(--blue),transparent 62%),radial-gradient(50% 60% at 84% 98%,var(--peach),transparent 62%),radial-gradient(46% 56% at 2% 96%,var(--sage),transparent 62%),var(--bg)}
+.hero .cols{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:500}
+.avail i{width:9px;height:9px;border-radius:50%;background:#4FA77B;box-shadow:0 0 0 0 rgba(79,167,123,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%,100%{box-shadow:0 0 0 9px rgba(79,167,123,0)}}
+.hi{display:block;margin-top:26px;font-size:20px;color:var(--muted)}
+.name{font-size:clamp(46px,8vw,100px);line-height:1;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+.name em{font-style:normal;color:var(--muted)}
+.name span{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.name span+span{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+.role{margin-top:22px;font-weight:700;font-size:clamp(17px,1.9vw,21px)}
+.lead{margin-top:14px;max-width:54ch;font-size:19px}
+.sub{margin-top:12px;max-width:54ch;color:var(--muted)}
+.looking{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.looking li{font-size:14px;font-weight:500;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.soc{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px}
+.pick{margin-top:30px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px 10px 20px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-size:15px;font-weight:500}
+.pick select{font:inherit;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 34px 6px 16px;background:#fff;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+#pitch{margin-top:12px;max-width:60ch;font-size:16px;color:var(--muted);min-height:3.4em}
+.compo{position:relative;aspect-ratio:1/1.08;max-width:520px;margin-left:auto;width:100%}
+.shape{position:absolute;display:grid;place-items:center;text-align:center;font-weight:700;color:var(--ink)}
+.arch{left:10%;top:0;width:54%;height:66%;border-radius:999px 999px 30px 30px;background:linear-gradient(165deg,var(--lav),var(--blue));animation:float 8s ease-in-out infinite}
+.arch svg{width:62%;height:auto}
+.circ{right:0;top:12%;width:36%;aspect-ratio:1;border-radius:50%;background:var(--peach);font-family:var(--serif);font-weight:800;font-size:24px;animation:float 9s ease-in-out -2s infinite}
+.circ small{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted)}
+.pill{left:0;bottom:8%;width:48%;height:19%;border-radius:999px;background:var(--sage);font-size:15px;animation:float 7s ease-in-out -4s infinite}
+.blob{right:2%;bottom:0;width:48%;height:38%;border-radius:42% 58% 52% 48%/52% 42% 58% 48%;background:var(--blue);font-size:14px;line-height:1.35;padding:14px;animation:float 10s ease-in-out -1s infinite}
+.blob b{display:block;font-family:var(--serif);font-size:22px;font-weight:800}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(41,41,45,.1);animation:float 6s ease-in-out infinite}
+.chip.c1{left:-2%;top:30%}.chip.c2{right:6%;top:58%;animation-delay:-3s}
+.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media (max-width:900px){.hero{padding:48px 0 64px}.hero .cols{grid-template-columns:minmax(0,1fr)}.compo{margin:20px auto 0;max-width:420px}}
+
+
+.lg{display:block}
+a.shape{text-decoration:none;transition:scale .25s ease,box-shadow .25s ease;box-shadow:0 0 0 rgba(41,41,45,0)}
+a.shape:hover,a.shape:focus-visible{scale:1.07;box-shadow:0 18px 40px rgba(41,41,45,.14)}
+a.shape .lg{transition:transform .35s ease}
+a.shape:hover .lg{transform:rotate(-6deg) scale(1.08)}
+.circ{flex-direction:column;gap:0}.circ{display:flex;align-items:center;justify-content:center}
+.circ .lg{width:62%;height:auto}
+.circ small{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--muted);margin-top:-6px}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px}
+.pill .lg{width:34px;height:34px;flex:none}
+.blob{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+.blob .lg{width:46px;height:46px;flex:none}
+.blob span{display:block}.blob b{font-size:18px}
+.blob small{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
+.chip.logo{display:flex;align-items:center;gap:8px}.chip.logo::before{display:none}
+.chip .lg{width:18px;height:18px}
+@media (max-width:900px){.blob b{font-size:16px}}
+
+
+.arch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.arch>svg{width:56%}
+.atag{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;white-space:nowrap}
+.atag .lg{width:20px;height:20px}
+@media (max-width:900px){.atag{font-size:13px;padding:6px 12px}}
+
+.arch>svg{width:64%;height:auto}.atag{white-space:normal;text-align:center;line-height:1.3;max-width:80%}
+
+.more{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);font-size:18px}
+
+/* sections */
+.sx{position:relative;padding:112px 0;border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.eyebrow b{color:var(--ink)}
+.sh{margin-top:22px;font-size:clamp(32px,4.6vw,56px);line-height:1.1;font-weight:800;letter-spacing:-.035em;max-width:20ch}
+.sh em{font-style:normal;color:var(--muted)}
+.intro{margin-top:18px;max-width:58ch;color:var(--muted);font-size:18px}
+@media (max-width:700px){.sx{padding:80px 0}}
+
+/* about */
+#about{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.about{margin-top:48px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:start}
+.about .txt p{font-size:19px;max-width:58ch}.about .txt p+p{margin-top:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts span{padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700}
+.facts span:nth-child(1){background:var(--lav)}.facts span:nth-child(2){background:var(--blue)}.facts span:nth-child(3){background:var(--peach)}.facts span:nth-child(4){background:var(--sage)}
+.edu{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;overflow:hidden}
+.edu::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--lav);opacity:.7}
+.edu h3{position:relative;font-size:28px}
+.edu .sch{position:relative;margin-top:4px;color:var(--muted);font-size:16px}
+.edu dl{position:relative;margin:22px 0 0;display:grid}
+.edu dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.edu dt{color:var(--muted)}.edu dd{margin:0;font-weight:700;text-align:right}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+#projects{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.pj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 56px;align-items:start;margin-top:84px;padding-top:56px;border-top:1px solid var(--line)}
+.pj:first-of-type{margin-top:56px}
+.pj.rev .pj-info{order:2}.pj.rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.pj.rev .pj-viz{order:1}
+.num{font-family:var(--serif);font-weight:800;font-size:64px;line-height:.9;color:rgba(41,41,45,.16)}
+.pj h3{margin-top:6px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em}
+.blurb{margin-top:14px;font-size:19px}
+.rel{display:none;margin-top:14px;width:max-content;max-width:100%;font-size:14px;font-weight:700;padding:5px 14px;border-radius:999px;background:var(--ink);color:#fff}
+.match .rel{display:block}
+.ps{margin:22px 0 0;display:grid;gap:14px}
+.ps dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ps dd{margin:3px 0 0;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.gh{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;font-size:15px;color:var(--ink);padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}
+.gh:hover{background:var(--ink);color:#fff}
+.pj-viz{border-radius:32px;padding:30px}
+.p1 .pj-viz{background:linear-gradient(150deg,var(--blue),#EEF5F9)}
+.p2 .pj-viz{background:linear-gradient(150deg,var(--peach),#FAF1EE)}
+.p3 .pj-viz{background:linear-gradient(150deg,var(--sage),#F1F5F0)}
+.pj.match .pj-viz{box-shadow:0 0 0 2px var(--ink)}
+.vt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.cfg{margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cfg div{background:rgba(255,255,255,.7);border-radius:14px;padding:10px 14px;display:grid}
+.cfg dt{font-size:12px;color:var(--muted)}.cfg dd{margin:0;font-weight:700;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(255,255,255,.7);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.steps button[aria-current="step"]{background:var(--ink);color:#fff}
+.steps button:hover:not([aria-current="step"]){background:#fff}
+.spanel{margin-top:14px;min-height:9.5em;background:rgba(255,255,255,.78);border-radius:20px;padding:20px 22px}
+.spanel h4{font-family:var(--sans);font-weight:700;font-size:18px;margin-bottom:4px}
+.spanel p{font-size:16px}
+.spanel pre,.term pre{margin:12px 0 0;padding:14px 16px;background:#29292D;color:#ECEBF2;border-radius:14px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.snav{display:flex;gap:10px;margin-top:14px}
+.snav button,.run{font-weight:700;font-size:14px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.snav button:hover:not(:disabled),.run:hover:not(:disabled){background:var(--ink);color:#fff}
+.snav button:disabled,.run:disabled{opacity:.4;cursor:not-allowed}
+.term pre{min-height:11.5em}
+.term .tnote{font-size:14px;color:var(--muted);margin-top:10px}
+.checks{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px}
+.checks li::before{content:"";display:inline-block;width:11px;height:6px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg);margin-right:12px;position:relative;top:-3px}
+@media (max-width:900px){.pj,.pj.rev{grid-template-columns:minmax(0,1fr);margin-top:56px;padding-top:40px}.pj.rev .pj-info,.pj.rev .pj-viz{order:0}.pj-viz{padding:22px}}
+
+/* simulation dashboard */
+#demo{background:linear-gradient(160deg,var(--blue),var(--lav) 60%,var(--bg))}
+.dash{margin-top:44px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 80px rgba(41,41,45,.1);overflow:hidden}
+.dbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 26px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.dbar .dots{display:flex;gap:7px}.dbar .dots i{width:11px;height:11px;border-radius:50%;background:var(--bg2);border:1px solid var(--line)}
+.sim-tag{font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;background:var(--peach)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.metrics div{padding:16px 26px;border-right:1px solid var(--line)}.metrics div:last-child{border-right:0}
+.metrics span{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.metrics b{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.3}
+.dbody{padding:34px 26px 26px}
+.board{display:grid;grid-template-columns:110px 60px 210px 60px minmax(0,1fr);align-items:center}
+.node{border-radius:20px;padding:16px;font-size:14.5px;line-height:1.4;text-align:center;color:var(--muted)}
+.node b{display:block;font-size:16px;color:var(--ink)}.node span{display:block}
+.node.vis{background:var(--lav)}.node.alb{background:var(--blue)}
+.wire{height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);background-size:16px 3px;opacity:.55;animation:flow .9s linear infinite}
+@keyframes flow{to{background-position:16px 0}}
+.asg{grid-column:5;border:2px dashed rgba(41,41,45,.3);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.asg>p{font-size:14px;color:var(--muted)}.asg>p b{color:var(--ink)}
+.server{position:relative;background:#fff;border:1px solid var(--line);border-left:6px solid var(--okbar);border-radius:16px;padding:14px 16px;display:grid;gap:4px;font-size:15px;line-height:1.4;transition:background .4s,border-color .4s}
+.server::before{content:"";position:absolute;right:100%;top:50%;width:81px;height:3px;margin-top:-1px;margin-right:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);background-size:16px 3px;opacity:.55;animation:flow .9s linear infinite}
+.server .sname{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center;font-size:17px}
+.server .badge{font-size:12.5px;font-weight:700;padding:2px 12px;border-radius:999px;background:var(--okbg);color:var(--ok);transition:background .4s,color .4s}
+.server small{font-size:13.5px;color:var(--muted)}
+.server button{justify-self:start;margin-top:8px;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.server button:hover:not(:disabled){background:var(--ink);color:#fff}
+.server button:disabled{opacity:.4;cursor:not-allowed}
+.server[data-state="down"]{background:#FCF1ED;border-left-color:var(--badbar)}
+.server[data-state="down"] .badge{background:var(--badbg);color:var(--bad)}
+.server[data-state="launching"]{background:#F6F4FD;border-left-color:var(--lbar)}
+.server[data-state="launching"] .badge{background:var(--lbg);color:var(--lfg)}
+.server[data-state="down"]::before,.server[data-state="launching"]::before{animation:none;opacity:.2}
+.log{list-style:none;margin:26px 0 0;padding:16px 20px;background:var(--bg);border:1px solid var(--line);border-radius:18px;font:13.5px/1.75 var(--mono);display:grid;gap:2px;min-height:140px;align-content:start}
+.log .t{display:inline-block;min-width:4.5ch;margin-right:12px;color:var(--muted)}
+.log li.bad{color:var(--bad)}.log li.ok{color:var(--ok)}
+.snote{margin:0;padding:14px 26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:820px){
+.metrics div{padding:14px 16px}.metrics b{font-size:24px}
+.board{grid-template-columns:minmax(0,1fr)}
+.board .wire{width:3px;height:30px;justify-self:center;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 16px);background-size:3px 16px;animation-name:flowv}
+@keyframes flowv{to{background-position:0 16px}}
+.asg{grid-column:1;margin-top:30px}.server::before{display:none}
+.node.alb{position:relative}.node.alb::after{content:"";position:absolute;left:50%;top:100%;width:3px;margin-left:-1px;height:30px;background:var(--ink);opacity:.55}
+.dbody{padding:24px 16px}
+}
+
+/* skills */
+#skills{background:linear-gradient(180deg,var(--bg),var(--sage) 140%)}
+.sk-grid{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sk{border-radius:26px;padding:28px;border:1px solid var(--line);transition:box-shadow .25s}
+.sk:nth-child(1){background:var(--blue)}.sk:nth-child(2){background:var(--lav)}.sk:nth-child(3){background:var(--peach)}.sk:nth-child(4){background:var(--sage)}.sk:nth-child(5){background:#fff;grid-column:1/-1}
+.sk.match{box-shadow:0 0 0 2px var(--ink)}
+.sk h3{font-size:24px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:15px;font-weight:500;padding:6px 16px;border:1px solid rgba(41,41,45,.2);background:rgba(255,255,255,.65);color:var(--ink);cursor:pointer;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.chips button:hover{background:#fff;transform:translateY(-2px)}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.detail{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 34px;min-height:10em}
+.detail h3{font-size:clamp(28px,3.4vw,40px)}
+.detail p{margin-top:10px;max-width:62ch}
+.detail .used{margin-top:14px;font-size:15px;font-weight:700}
+.detail .used a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.sk-grid{grid-template-columns:minmax(0,1fr)}.sk:nth-child(5){grid-column:auto}.detail{padding:24px}}
+
+/* hackathons */
+#hackathons{background:linear-gradient(180deg,var(--bg),var(--peach) 55%,var(--lav))}
+.tl{position:relative;margin-top:56px;padding-left:46px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:rgba(41,41,45,.22)}
+.ti{position:relative;margin-bottom:28px}
+.ti::before{content:"";position:absolute;left:-42px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.ti:last-child{margin-bottom:0}
+.card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:28px;padding:32px 36px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(41,41,45,.09)}
+.yr{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--muted)}
+.card h3{margin-top:2px;font-size:clamp(26px,3vw,36px);line-height:1.1}
+.hmeta{margin-top:8px;font-weight:700;font-size:15px}
+.card p.d{margin-top:14px;max-width:68ch}
+.hstack{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.hstack li{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--bg2)}
+.hlearn{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;font-size:15px;line-height:1.5;color:var(--muted)}
+.hlearn b{display:block;color:var(--ink)}
+.hact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+@media (max-width:700px){.tl{padding-left:30px}.tl::before{left:5px}.ti::before{left:-32px;width:14px;height:14px}.card{padding:24px}}
+
+/* certificates, text only */
+#certificates{background:var(--bg2)}
+.cf{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.cf button{font-weight:700;font-size:14px;padding:8px 20px;border:1px solid rgba(41,41,45,.2);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.cf button:hover{background:var(--lav)}
+.cf button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cl{margin:24px 0 0;padding:0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:24px 32px;border-top:1px solid var(--line);transition:background .2s}
+.cr:first-child{border-top:0}
+.cr:hover{background:#FBFBFC}
+.cr h3{font-family:var(--sans);font-weight:700;font-size:18px;line-height:1.3}
+.cr .iss{margin-top:2px;font-size:15px;color:var(--muted)}.cr .iss b{color:var(--ink);font-weight:500}
+.cr .dsc{margin-top:6px;font-size:15.5px;max-width:64ch}
+.cr .cid{margin-top:6px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.cr .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+.cr .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:999px}
+.t-cloud{background:var(--blue)}.t-ai{background:var(--lav)}.t-hack{background:var(--peach)}.t-other{background:var(--sage)}
+.cr .yrs{font-size:14px;font-weight:700;color:var(--muted)}
+.cr .act{display:grid;gap:8px;justify-items:end;text-align:right}
+.cr .pend{font-size:13px;font-weight:700;color:var(--muted);border:1.5px dashed rgba(41,41,45,.35);border-radius:999px;padding:7px 14px}
+@media (max-width:700px){.cr{grid-template-columns:minmax(0,1fr);padding:22px}.cr .act{justify-items:start;text-align:left}}
+
+/* experience */
+#experience{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.xl{position:relative;margin-top:56px;padding-left:46px}
+.xl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:rgba(41,41,45,.22)}
+.xi{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,8fr);gap:8px 36px;padding-bottom:44px}
+.xi:last-child{padding-bottom:0}
+.xi::before{content:"";position:absolute;left:-42px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.xi:first-child::before{background:var(--acc);border-color:var(--acc)}
+.when{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.4;color:var(--muted)}
+.xi h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.xi .meta{margin-top:4px;color:var(--muted);font-size:16px}
+.xi ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.xi p.sm{margin-top:12px;font-size:15px;color:var(--muted);max-width:64ch}
+.xi .tlink{display:inline-block;margin-top:14px}
+@media (max-width:760px){.xl{padding-left:30px}.xl::before{left:5px}.xi{grid-template-columns:minmax(0,1fr)}.xi::before{left:-32px;width:14px;height:14px}}
+
+/* contact */
+.contact{background:radial-gradient(55% 70% at 6% 8%,var(--lav),transparent 65%),radial-gradient(50% 60% at 95% 10%,var(--blue),transparent 65%),radial-gradient(50% 60% at 90% 100%,var(--peach),transparent 65%),radial-gradient(45% 55% at 4% 100%,var(--sage),transparent 65%),var(--bg);padding-bottom:56px}
+.contact .sh{max-width:20ch;font-size:clamp(34px,5.6vw,68px)}
+.csub{margin-top:22px;max-width:56ch;font-size:19px}
+.cgrid{margin-top:44px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:start}
+.clist{margin:0;padding:0;list-style:none;display:grid}
+.clist li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.clist li:last-child{border-bottom:1px solid var(--line)}
+.clist .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.clist a,.clist .v{font-weight:500;font-size:clamp(18px,2.2vw,22px);overflow-wrap:anywhere}
+.clist a{text-decoration:none;transition:color .2s}.clist a:hover{color:var(--muted)}
+.copybtn{margin-left:12px;font-weight:700;font-size:13px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.copybtn:hover{background:var(--ink);color:#fff}
+.open{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:28px;padding:30px}
+.open h3{font-size:26px}.open p{margin-top:10px;color:var(--muted);font-size:16px}
+.open .btns{margin-top:22px}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.clist li{grid-template-columns:minmax(0,1fr)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap navrow">
+<a class="brand" href="#home" aria-label="Vidushi Agarwal, top of page">Vidushi<i>.</i></a>
+<nav id="menu" aria-label="Sections"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#hackathons">Hackathons</a><a href="#certificates">Certificates</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</div><div class="prog" id="prog" aria-hidden="true"></div></header>
+
+<main>
+<!-- 01 HOME -->
+<section class="hero" id="home" aria-label="Home">
+<div class="wrap cols">
+<div>
+<span class="avail"><i aria-hidden="true"></i>Open to Cloud, AWS and DevOps roles</span>
+<span class="hi">Hi, I'm</span>
+<h1 class="name"><span>Vidushi</span><span><em>Agarwal.</em></span></h1>
+<p class="role">Cloud &amp; DevOps Engineer | AWS Certified Cloud Practitioner</p>
+<p class="lead">I build reliable, scalable and resilient cloud infrastructure using AWS, automation and modern development tools.</p>
+<p class="sub">I'm a final-year Computer Science Engineering student interested in cloud computing, AWS, DevOps and infrastructure automation.</p>
+<ul class="looking" aria-label="Roles I am exploring"><li>Cloud Engineering</li><li>AWS Cloud</li><li>DevOps Engineering</li><li>Associate Application Consultant</li></ul>
+<div class="btns"><a class="btn pri" href="#projects">Explore My Work <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn sec" href="Vidushi-Agarwal-Resume.pdf" target="_blank" rel="noopener" data-resume>Download My Resume</a></div>
+<p class="soc"><a class="tlink" href="https://github.com/Vidushi-code" target="_blank" rel="noopener">GitHub</a><a class="tlink" href="https://www.linkedin.com/in/vidushi-agarwal-tech/" target="_blank" rel="noopener">LinkedIn</a><a class="tlink" href="https://leetcode.com/u/Vidushiagawal" target="_blank" rel="noopener">LeetCode</a></p>
+<div class="pick"><label for="rolesel">Hiring a</label><select id="rolesel"><option value="all">cloud fresher</option><option value="cloud">cloud engineer</option><option value="admin">AWS administrator</option><option value="devops">DevOps engineer</option><option value="consultant">application consultant</option></select><span>? See what fits.</span></div>
+<p id="pitch" aria-live="polite"></p>
+</div>
+<div class="compo">
+<div class="shape arch" aria-hidden="true"><svg class="lg" aria-hidden="true" focusable="false" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"> <path fill="#252f3e" d="M36.379 53.64c0 1.56.168 2.825.465 3.75.336.926.758 1.938 1.347 3.032.207.336.293.672.293.969 0 .418-.254.84-.8 1.261l-2.653 1.77c-.379.25-.758.379-1.093.379-.422 0-.844-.211-1.266-.59a13.28 13.28 0 0 1-1.516-1.98 34.153 34.153 0 0 1-1.304-2.485c-3.282 3.875-7.41 5.813-12.38 5.813-3.535 0-6.355-1.012-8.421-3.032-2.063-2.023-3.114-4.718-3.114-8.086 0-3.578 1.262-6.484 3.833-8.671 2.566-2.192 5.976-3.286 10.316-3.286 1.43 0 2.902.125 4.46.336 1.56.211 3.161.547 4.845.926v-3.074c0-3.2-.676-5.43-1.98-6.734C26.061 32.633 23.788 32 20.546 32c-1.473 0-2.988.168-4.547.547a33.416 33.416 0 0 0-4.547 1.433c-.676.293-1.18.461-1.473.547-.296.082-.507.125-.675.125-.59 0-.883-.422-.883-1.304v-2.063c0-.676.082-1.18.293-1.476.21-.293.59-.586 1.18-.883 1.472-.758 3.242-1.39 5.304-1.895 2.063-.547 4.254-.8 6.57-.8 5.008 0 8.672 1.136 11.032 3.41 2.316 2.273 3.492 5.726 3.492 10.359v13.64Zm-17.094 6.403c1.387 0 2.82-.254 4.336-.758 1.516-.508 2.863-1.433 4-2.695.672-.8 1.18-1.684 1.43-2.695.254-1.012.422-2.23.422-3.665v-1.765a34.401 34.401 0 0 0-3.871-.719 31.816 31.816 0 0 0-3.961-.25c-2.82 0-4.883.547-6.274 1.684-1.387 1.136-2.062 2.734-2.062 4.84 0 1.98.504 3.453 1.558 4.464 1.012 1.051 2.485 1.559 4.422 1.559Zm33.809 4.547c-.758 0-1.262-.125-1.598-.422-.34-.254-.633-.84-.887-1.64L40.715 29.98c-.25-.843-.38-1.39-.38-1.687 0-.672.337-1.05 1.013-1.05h4.125c.8 0 1.347.124 1.644.421.336.25.59.84.84 1.64l7.074 27.876 6.57-27.875c.208-.84.462-1.39.797-1.64.34-.255.93-.423 1.688-.423h3.367c.8 0 1.348.125 1.684.422.336.25.633.84.8 1.64l6.653 28.212 7.285-28.211c.25-.84.547-1.39.84-1.64.336-.255.887-.423 1.644-.423h3.914c.676 0 1.055.336 1.055 1.051 0 .21-.043.422-.086.676-.043.254-.125.59-.293 1.05L80.801 62.57c-.254.84-.547 1.387-.887 1.64-.336.255-.883.423-1.598.423h-3.62c-.801 0-1.348-.13-1.684-.422-.34-.297-.633-.844-.801-1.684l-6.527-27.16-6.485 27.117c-.21.844-.46 1.391-.8 1.684-.337.297-.926.422-1.684.422Zm54.105 1.137c-2.187 0-4.379-.254-6.484-.758-2.106-.504-3.746-1.055-4.84-1.684-.676-.379-1.137-.8-1.305-1.18a2.919 2.919 0 0 1-.254-1.18v-2.148c0-.882.336-1.304.97-1.304.25 0 .503.043.757.129.25.082.629.25 1.05.418a23.102 23.102 0 0 0 4.634 1.476c1.683.336 3.324.504 5.011.504 2.653 0 4.715-.465 6.145-1.39 1.433-.926 2.191-2.274 2.191-4 0-1.18-.379-2.145-1.136-2.946-.758-.8-2.192-1.516-4.254-2.191l-6.106-1.895c-3.074-.969-5.348-2.398-6.734-4.293-1.39-1.855-2.106-3.918-2.106-6.105 0-1.77.38-3.328 1.137-4.676a10.829 10.829 0 0 1 3.031-3.453c1.262-.965 2.696-1.684 4.38-2.188 1.683-.504 3.452-.715 5.304-.715.926 0 1.894.043 2.82.168.969.125 1.852.293 2.738.461.84.211 1.641.422 2.399.676.758.254 1.348.504 1.77.758.59.336 1.011.672 1.261 1.05.254.34.379.802.379 1.391v1.98c0 .884-.336 1.348-.969 1.348-.336 0-.883-.171-1.597-.507-2.403-1.094-5.098-1.641-8.086-1.641-2.399 0-4.293.379-5.598 1.18-1.309.797-1.98 2.02-1.98 3.746 0 1.18.421 2.191 1.261 2.988.844.8 2.403 1.602 4.633 2.316l5.98 1.895c3.032.969 5.22 2.316 6.524 4.043 1.305 1.727 1.938 3.707 1.938 5.895 0 1.812-.38 3.453-1.094 4.882-.758 1.434-1.77 2.696-3.074 3.707-1.305 1.051-2.864 1.809-4.672 2.36-1.895.586-3.875.883-6.024.883Zm0 0"/> <path fill="#f90" d="M118 73.348c-4.432.063-9.664 1.052-13.621 3.832-1.223.883-1.012 2.062.336 1.894 4.508-.547 14.44-1.726 16.21.547 1.77 2.23-1.976 11.62-3.663 15.79-.504 1.26.59 1.769 1.726.8 7.41-6.231 9.348-19.242 7.832-21.137-.757-.925-4.388-1.79-8.82-1.726zM1.63 75.859c-.927.116-1.347 1.236-.368 2.121 16.508 14.902 38.359 23.872 62.613 23.872 17.305 0 37.43-5.43 51.281-15.66 2.273-1.688.297-4.254-2.02-3.204-15.534 6.57-32.421 9.77-47.788 9.77-22.778 0-44.8-6.273-62.653-16.633-.39-.231-.755-.304-1.064-.266z"/> </svg><span class="atag">Certified Cloud Practitioner</span></div>
+<a class="shape circ" href="#skills" aria-label="Git and GitHub. See my skills"><svg class="lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g fill="#181616"><path fill-rule="evenodd" clip-rule="evenodd" d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"/><path d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm2.446 2.729c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zM31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm3.261 3.361c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm4.5 1.951c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm4.943.361c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm4.598-.782c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"/></g></svg><small>Git &amp; GitHub</small></a>
+<a class="shape pill" href="#skills" aria-label="Docker. See my skills"><svg class="lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill-rule="evenodd" clip-rule="evenodd" fill="#3A4D54" d="M73.8 50.8h11.3v11.5h5.7c2.6 0 5.3-.5 7.8-1.3 1.2-.4 2.6-1 3.8-1.7-1.6-2.1-2.4-4.7-2.6-7.3-.3-3.5.4-8.1 2.8-10.8l1.2-1.4 1.4 1.1c3.6 2.9 6.5 6.8 7.1 11.4 4.3-1.3 9.3-1 13.1 1.2l1.5.9-.8 1.6c-3.2 6.2-9.9 8.2-16.4 7.8-9.8 24.3-31 35.8-56.8 35.8-13.3 0-25.5-5-32.5-16.8l-.1-.2-1-2.1c-2.4-5.2-3.1-10.9-2.6-16.6l.2-1.7h9.6V50.8h11.3V39.6h22.5V28.3h13.5v22.5z"/><path fill="#00AADA" d="M110.4 55.1c.8-5.9-3.6-10.5-6.4-12.7-3.1 3.6-3.6 13.2 1.3 17.2-2.8 2.4-8.5 4.7-14.5 4.7H18.6c-.6 6.2.5 11.9 3 16.8l.8 1.5c.5.9 1.1 1.7 1.7 2.6 3 .2 5.7.3 8.2.2 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5 1.1-8.3 1.3h-.6c-1.3.1-2.7.1-4.2.1-1.6 0-3.1 0-4.9-.1 6 6.8 15.4 10.8 27.2 10.8 25 0 46.2-11.1 55.5-35.9 6.7.7 13.1-1 16-6.7-4.5-2.7-10.5-1.8-13.9-.1z"/><path fill="#28B8EB" d="M110.4 55.1c.8-5.9-3.6-10.5-6.4-12.7-3.1 3.6-3.6 13.2 1.3 17.2-2.8 2.4-8.5 4.7-14.5 4.7h-68c-.3 9.5 3.2 16.7 9.5 21 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5.2 1.2-8.5 1.4l-.1-.1c8.5 4.4 20.8 4.3 35-1.1 15.8-6.1 30.6-17.7 40.9-30.9-.2.1-.4.1-.5.2z"/><path fill="#028BB8" d="M18.7 71.8c.4 3.3 1.4 6.4 2.9 9.3l.8 1.5c.5.9 1.1 1.7 1.7 2.6 3 .2 5.7.3 8.2.2 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5.2 1.2-8.5 1.4h-.4c-1.3.1-2.7.1-4.1.1-1.6 0-3.2 0-4.9-.1 6 6.8 15.5 10.8 27.3 10.8 21.4 0 40-8.1 50.8-26H18.7v-.1z"/><path fill="#019BC6" d="M23.5 71.8c1.3 5.8 4.3 10.4 8.8 13.5 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5.2 1.2-8.6 1.4 8.5 4.4 20.8 4.3 34.9-1.1 8.5-3.3 16.8-8.2 24.2-14.1H23.5z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M28.4 52.7h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm3-12h9.8v9.8h-9.8v-9.8zm.9.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#23C2EE" d="M39.6 52.7h9.8v9.8h-9.8v-9.8zm.9.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M50.9 52.7h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#23C2EE" d="M50.9 41.5h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm3.1 10.4H72v9.8h-9.8v-9.8zm.8.8h.8v8.1H63v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M62.2 41.5H72v9.8h-9.8v-9.8zm.8.8h.8v8.1H63v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#23C2EE" d="M62.2 30.2H72V40h-9.8v-9.8zm.8.8h.8v8.1H63V31zm1.5 0h.8v8.1h-.8V31zm1.4 0h.8v8.1h-.8V31zm1.5 0h.8v8.1h-.8V31zm1.5 0h.8v8.1h-.8V31zm1.5 0h.8v8.1h-.8V31z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M73.5 52.7h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#D4EEF1" d="M48.8 78.3c1.5 0 2.7 1.2 2.7 2.7 0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7 0-1.5 1.2-2.7 2.7-2.7"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#3A4D54" d="M48.8 79.1c.2 0 .5 0 .7.1-.2.1-.4.4-.4.7 0 .4.4.8.8.8.3 0 .6-.2.7-.4.1.2.1.5.1.7 0 1.1-.9 1.9-1.9 1.9-1.1 0-1.9-.9-1.9-1.9 0-1 .8-1.9 1.9-1.9M1.1 72.8h125.4c-2.7-.7-8.6-1.6-7.7-5.2-5 5.7-16.9 4-20 1.2-3.4 4.9-23 3-24.3-.8-4.2 5-17.3 5-21.5 0-1.4 3.8-21 5.7-24.3.8-3 2.8-15 4.5-20-1.2 1.1 3.5-4.9 4.5-7.6 5.2"/><path fill="#BFDBE0" d="M56 97.8c-6.7-3.2-10.3-7.5-12.4-12.2-2.5.7-5.5 1.2-8.9 1.4-1.3.1-2.7.1-4.1.1-1.7 0-3.4 0-5.2-.1 6 6 13.6 10.7 27.5 10.8H56z"/><path fill="#D4EEF1" d="M46.1 89.9c-.9-1.3-1.8-2.8-2.5-4.3-2.5.7-5.5 1.2-8.9 1.4 2.3 1.2 5.7 2.4 11.4 2.9z"/></svg><span>Docker</span></a>
+<a class="shape blob" href="#skills" aria-label="Kubernetes, foundational and learning. See my skills"><svg class="lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#326ce5" d="M63.556 1.911a8.51 8.44 0 0 0-3.26.826L15.794 24a8.51 8.44 0 0 0-4.603 5.725L.214 77.484a8.51 8.44 0 0 0 1.154 6.47 8.51 8.44 0 0 0 .485.673l30.799 38.297a8.51 8.44 0 0 0 6.654 3.175l49.393-.011a8.51 8.44 0 0 0 6.654-3.17l30.79-38.303a8.51 8.44 0 0 0 1.644-7.14l-10.996-47.76a8.51 8.44 0 0 0-4.604-5.727L67.681 2.738a8.51 8.44 0 0 0-4.125-.827Zm.44 16.252c1.47 0 2.664 1.327 2.664 2.961 0 .232.014.544.006.758-.034.943-.24 1.662-.364 2.531-.224 1.858-.417 3.4-.3 4.832.105.717.522 1 .869 1.332a63.624 63.624 0 0 0 .062 1.19c8.468.751 16.335 4.625 22.112 10.682l1.011-.723c.343.021 1.1.124 1.618-.176 1.19-.802 2.276-1.915 3.59-3.25.601-.638 1.044-1.245 1.76-1.861.162-.14.409-.328.59-.473 1.278-1.018 3.057-.912 3.974.238.917 1.15.622 2.908-.655 3.928-.18.145-.416.346-.588.473-.758.56-1.456.846-2.212 1.29-1.593.984-2.913 1.8-3.961 2.784-.494.53-.457 1.03-.5 1.508-.148.136-.67.598-.946.848a34.478 34.478 0 0 1 4.99 11.537 34.398 34.398 0 0 1 .56 12.435l1.073.313c.194.274.592.94 1.15 1.156 1.372.431 2.914.59 4.776.785.875.073 1.628.03 2.555.205.222.042.545.13.773.182 1.57.379 2.578 1.822 2.254 3.244-.324 1.422-1.857 2.286-3.437 1.946l-.04-.006c-.016-.004-.033-.012-.05-.016-.221-.048-.497-.098-.69-.148-.91-.245-1.57-.61-2.388-.922-1.763-.632-3.224-1.16-4.647-1.366-.72-.058-1.09.287-1.49.551a39.835 39.835 0 0 0-1.139-.199c-2.552 8.02-7.985 14.966-15.353 19.317.127.306.342.958.443 1.074-.17.449-.421.88-.205 1.572.517 1.34 1.354 2.652 2.363 4.229.488.728.988 1.288 1.428 2.122.105.2.244.507.346.717.685 1.465.183 3.151-1.131 3.785-1.326.639-2.974-.037-3.684-1.51-.1-.208-.244-.485-.33-.683-.377-.864-.507-1.604-.773-2.44-.604-1.772-1.102-3.24-1.827-4.48-.406-.6-.903-.676-1.359-.824-.085-.146-.4-.724-.57-1.024a34.56 34.56 0 0 1-4.57 1.377 34.413 34.413 0 0 1-20.01-1.44l-.604 1.09c-.449.12-.882.244-1.148.561-.97 1.157-1.356 3.016-2.061 4.786-.265.836-.393 1.577-.77 2.441-.086.196-.229.468-.33.676v.008l-.006.006c-.71 1.468-2.352 2.139-3.675 1.502-1.315-.633-1.818-2.32-1.133-3.785.102-.211.236-.517.342-.717.44-.834.94-1.398 1.427-2.127 1.008-1.578 1.895-2.994 2.413-4.334.13-.446-.063-1.057-.237-1.508l.483-1.159c-7.09-4.2-12.688-10.897-15.36-19.181l-1.162.199c-.31-.174-.937-.586-1.531-.539-1.422.206-2.88.733-4.643 1.365-.82.314-1.48.672-2.39.916-.193.052-.47.105-.69.154-.017.004-.034.014-.05.018l-.04.004c-1.58.341-3.112-.523-3.437-1.945-.325-1.422.684-2.865 2.254-3.245l.039-.011.021-.006c.224-.052.51-.125.713-.164.927-.175 1.68-.132 2.555-.205 1.862-.195 3.405-.354 4.775-.785.434-.18.85-.775 1.145-1.155l1.115-.326c-1.25-8.655.864-17.15 5.434-24.027l-.852-.762c-.055-.333-.127-1.101-.537-1.537-1.047-.983-2.366-1.8-3.959-2.783-.756-.445-1.449-.733-2.209-1.293-.16-.12-.376-.3-.55-.444l-.042-.027c-1.278-1.019-1.571-2.778-.654-3.928.516-.647 1.304-.967 2.123-.94a3.168 3.168 0 0 1 1.854.702c.182.143.431.333.593.473.715.614 1.15 1.221 1.752 1.859 1.314 1.334 2.4 2.442 3.592 3.244.626.364 1.107.218 1.582.154.153.113.667.483.961.684a34.262 34.262 0 0 1 17.404-9.943 34.663 34.663 0 0 1 4.815-.74l.062-1.128c.355-.344.753-.837.866-1.377.116-1.43-.073-2.974-.297-4.832-.124-.869-.329-1.588-.364-2.53-.007-.194.004-.462.006-.684 0-.025-.006-.05-.006-.075 0-1.634 1.193-2.959 2.663-2.959zm-3.334 20.66a28.076 28.076 0 0 0-2.84.489 27.438 27.438 0 0 0-13.215 7.201l11.457 8.121.021-.011a2.334 2.334 0 0 0 1.383.449 2.348 2.348 0 0 0 2.346-2.248l.057-.028zm6.675 0 .791 13.95.012.006a2.35 2.35 0 0 0 3.733 1.793l.04.017 11.383-8.07a27.668 27.668 0 0 0-15.959-7.695ZM40.452 51.73a27.432 27.432 0 0 0-3.892 17.365l13.408-3.87.012-.046a2.348 2.348 0 0 0 1.217-.803 2.345 2.345 0 0 0-.295-3.232l.01-.057zm47.014.008-10.402 9.308.006.03a2.329 2.329 0 0 0-.746 1.246 2.35 2.35 0 0 0 1.668 2.789l.011.056L91.48 69.05a27.703 27.703 0 0 0-.58-8.931 27.774 27.774 0 0 0-3.434-8.381ZM61.853 61.81l-2.67 3.324.957 4.153 3.857 1.857 3.848-1.85.957-4.154-2.664-3.33zm13.736 11.395a2.333 2.333 0 0 0-.898.232 2.351 2.351 0 0 0-1.139 3.045l-.017.023L78.92 89.51a27.466 27.466 0 0 0 11.102-13.95l-13.871-2.344-.021.028a2.276 2.276 0 0 0-.542-.04zm-23.293.056a2.378 2.378 0 0 0-.46.04l-.024-.028-13.75 2.332a27.58 27.58 0 0 0 11.07 13.854l5.326-12.873-.039-.053a2.326 2.326 0 0 0 .131-1.446 2.349 2.349 0 0 0-2.254-1.826zm11.616 5.64a2.351 2.351 0 0 0-1.987 1.241h-.012l-6.761 12.225a27.542 27.542 0 0 0 15.031.773 28.056 28.056 0 0 0 2.71-.756l-6.78-12.248h-.051a2.337 2.337 0 0 0-1.053-1.002 2.32 2.32 0 0 0-1.097-.232z"/></svg><span><b>Kubernetes</b><small>Foundational, learning</small></span></a>
+<div class="chip c1 logo" aria-hidden="true"><svg class="lg" aria-hidden="true" focusable="false" fill="#29292D" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill-rule="evenodd" clip-rule="evenodd" d="M113.823 104.595c-1.795-1.478-3.629-2.921-5.308-4.525-1.87-1.785-3.045-3.944-2.789-6.678.147-1.573-.216-2.926-2.113-3.452.446-1.154.864-1.928 1.033-2.753.188-.92.178-1.887.204-2.834.264-9.96-3.334-18.691-8.663-26.835-2.454-3.748-5.017-7.429-7.633-11.066-4.092-5.688-5.559-12.078-5.633-18.981a47.564 47.564 0 00-1.081-9.475C80.527 11.956 77.291 7.233 71.422 4.7c-4.497-1.942-9.152-2.327-13.901-1.084-6.901 1.805-11.074 6.934-10.996 14.088.074 6.885.417 13.779.922 20.648.288 3.893-.312 7.252-2.895 10.34-2.484 2.969-4.706 6.172-6.858 9.397-1.229 1.844-2.317 3.853-3.077 5.931-2.07 5.663-3.973 11.373-7.276 16.5-1.224 1.9-1.363 4.026-.494 6.199.225.563.363 1.429.089 1.882-2.354 3.907-5.011 7.345-10.066 8.095-3.976.591-4.172 1.314-4.051 5.413.1 3.337.061 6.705-.28 10.021-.363 3.555.008 4.521 3.442 5.373 7.924 1.968 15.913 3.647 23.492 6.854 3.227 1.365 6.465.891 9.064-1.763 2.713-2.771 6.141-3.855 9.844-3.859 6.285-.005 12.572.298 18.86.369 1.702.02 2.679.653 3.364 2.199.84 1.893 2.26 3.284 4.445 3.526 4.193.462 8.013-.16 11.19-3.359 3.918-3.948 8.436-7.066 13.615-9.227 1.482-.619 2.878-1.592 4.103-2.648 2.231-1.922 2.113-3.146-.135-5zM62.426 24.12c.758-2.601 2.537-4.289 5.243-4.801 2.276-.43 4.203.688 5.639 3.246 1.546 2.758 2.054 5.64.734 8.658-1.083 2.474-1.591 2.707-4.123 1.868-.474-.157-.937-.343-1.777-.652.708-.594 1.154-1.035 1.664-1.382 1.134-.772 1.452-1.858 1.346-3.148-.139-1.694-1.471-3.194-2.837-3.175-1.225.017-2.262 1.167-2.4 2.915-.086 1.089.095 2.199.173 3.589-3.446-1.023-4.711-3.525-3.662-7.118zm-12.75-2.251c1.274-1.928 3.197-2.314 5.101-1.024 2.029 1.376 3.547 5.256 2.763 7.576-.285.844-1.127 1.5-1.716 2.241l-.604-.374c-.23-1.253-.276-2.585-.757-3.733-.304-.728-1.257-1.184-1.919-1.762-.622.739-1.693 1.443-1.757 2.228-.088 1.084.477 2.28.969 3.331.311.661 1.001 1.145 1.713 1.916l-1.922 1.51c-3.018-2.7-3.915-8.82-1.871-11.909zM87.34 86.075c-.203 2.604-.5 2.713-3.118 3.098-1.859.272-2.359.756-2.453 2.964a101.744 101.744 0 00-.012 7.753c.061 1.77-.537 3.158-1.755 4.393-6.764 6.856-14.845 10.105-24.512 8.926-4.17-.509-6.896-3.047-9.097-6.639.98-.363 1.705-.607 2.412-.894 3.122-1.27 3.706-3.955 1.213-6.277-1.884-1.757-3.986-3.283-6.007-4.892-1.954-1.555-3.934-3.078-5.891-4.629-1.668-1.323-2.305-3.028-2.345-5.188-.094-5.182.972-10.03 3.138-14.747 1.932-4.209 3.429-8.617 5.239-12.885.935-2.202 1.906-4.455 3.278-6.388 1.319-1.854 2.134-3.669 1.988-5.94-.084-1.276-.016-2.562-.016-3.843l.707-.352c1.141.985 2.302 1.949 3.423 2.959 4.045 3.646 7.892 3.813 12.319.67 1.888-1.341 3.93-2.47 5.927-3.652.497-.294 1.092-.423 1.934-.738 2.151 5.066 4.262 10.033 6.375 15 1.072 2.524 1.932 5.167 3.264 7.547 2.671 4.775 4.092 9.813 4.07 15.272-.012 2.83.137 5.67-.081 8.482z"/></svg>Linux</div>
+<div class="chip c2 logo" aria-hidden="true"><svg class="lg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><linearGradient id="python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/><path fill="url(#python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/><radialGradient id="python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8B8B8" stop-opacity=".498"/><stop offset="1" stop-color="#7F7F7F" stop-opacity="0"/></radialGradient><path opacity=".444" fill="url(#python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"/></svg>Python</div>
+</div>
+</div>
+</section>
+
+<!-- 02 ABOUT -->
+<section class="sx" id="about" aria-labelledby="about-h">
+<div class="wrap">
+<div class="eyebrow"><b>02</b> About</div>
+<h2 class="sh" id="about-h">About <em>me.</em></h2>
+<div class="about">
+<div class="txt">
+<p>I'm a final-year Computer Science Engineering student at MIET, Meerut, and an <mark>AWS Certified Cloud Practitioner</mark>. I enjoy working out how a system keeps running when part of it fails.</p>
+<p>I've built a <mark>load-balanced web tier with Auto Scaling</mark>, a <mark>Python backup tool for S3</mark> and an <mark>AI claim-verification app</mark>. I also completed hands-on AWS labs in the Tech4All Cloud Computing Training, and during my internship I developed and tested REST APIs and wrote SQL.</p>
+<p>I've taken part in several <mark>hackathons</mark>, including AI for Bharat 2026, and I organized hackathons and TED Talk sessions as part of the <mark>CXI Technical Society</mark>.</p>
+<div class="facts"><span>AWS Certified</span><span>15 projects on GitHub</span><span>3+ hackathons</span><span>120+ LeetCode problems</span></div>
+</div>
+<aside class="edu" aria-labelledby="edu-h">
+<h3 id="edu-h">Education</h3>
+<p class="sch">B.Tech, Computer Science and Engineering</p>
+<dl>
+<div><dt>College</dt><dd>MIET Meerut (AKTU)</dd></div>
+<div><dt>Years</dt><dd>2023 to 2027</dd></div>
+<div><dt>CGPA</dt><dd>7.45</dd></div>
+<div><dt>Class XII (CBSE), 2023</dt><dd>75%</dd></div>
+<div><dt>Class X (CBSE), 2021</dt><dd>81%</dd></div>
+</dl>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- 03 PROJECTS -->
+<section class="sx" id="projects" aria-labelledby="proj-h">
+<div class="wrap">
+<div class="eyebrow"><b>03</b> Projects</div>
+<h2 class="sh" id="proj-h">Selected <em>projects.</em></h2>
+<p class="intro">Each project is on GitHub with its README. Use the steps and the button to see how it was built.</p>
+
+<article class="pj p1" id="proj-ha" data-id="ha">
+<div class="pj-info"><div class="num" aria-hidden="true">01</div>
+<h3>Highly Available Web Application on AWS</h3>
+<p class="blurb">A web tier on AWS that keeps serving when a server fails.</p><p class="rel"></p>
+<dl class="ps"><div><dt>Problem solved</dt><dd>A single web server is a single point of failure: if it stops, the site is down.</dd></div>
+<div><dt>My implementation</dt><dd>A Launch Template and User Data script build identical Apache servers. An Application Load Balancer with health checks sends traffic only to healthy instances, and an Auto Scaling Group replaces failed ones. The servers run in two Availability Zones and security groups restrict access to the load balancer.</dd></div></dl>
+<ul class="tags"><li>EC2</li><li>Application Load Balancer</li><li>Auto Scaling Group</li><li>Launch Template</li><li>Target Group</li><li>Security Groups</li><li>Apache</li><li>Bash</li></ul>
+<a class="gh" href="https://github.com/Vidushi-code/AWS-Highly-Available-Web-Server" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a></div>
+<div class="pj-viz"><div class="vt">Setup</div>
+<dl class="cfg"><div><dt>Region</dt><dd>Mumbai</dd></div><div><dt>Operating system</dt><dd>Amazon Linux 2023</dd></div><div><dt>Instance type</dt><dd>t3.micro</dd></div><div><dt>Listener</dt><dd>HTTP port 80</dd></div></dl>
+<div class="vt">How I built it</div><div class="stepper" id="st-ha"></div></div>
+</article>
+
+<article class="pj p2 rev" id="proj-backup" data-id="backup">
+<div class="pj-info"><div class="num" aria-hidden="true">02</div>
+<h3>Local-to-Cloud File Backup</h3>
+<p class="blurb">A Python tool that keeps a copy of local files in Amazon S3.</p><p class="rel"></p>
+<dl class="ps"><div><dt>Problem solved</dt><dd>If a laptop fails, the files on it are gone.</dd></div>
+<div><dt>My implementation</dt><dd>A boto3 script uploads a folder to S3, lists what is stored and downloads a file back to restore it. A dedicated IAM user with only the S3 access it needs, plus the AWS CLI for credentials, keeps secrets out of the code. S3 versioning keeps older versions recoverable.</dd></div></dl>
+<ul class="tags"><li>Python</li><li>boto3</li><li>AWS S3</li><li>IAM</li><li>AWS CLI</li></ul>
+<a class="gh" href="https://github.com/Vidushi-code/Local-to-Cloud" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a></div>
+<div class="pj-viz"><div class="vt">Try it</div>
+<div class="term"><button type="button" class="run" id="run">Run backup.py</button><pre id="term" aria-live="polite" aria-label="Terminal output">Press the button to replay the sample output from my README.</pre><p class="tnote" id="tnote">The output is copied from the project README and replayed here.</p></div>
+<ul class="checks"><li>A dedicated IAM user, not the root account</li><li>No console access for that user</li><li>A private bucket with Block all public access on</li><li>Credentials kept by the AWS CLI, never in code</li></ul></div>
+</article>
+
+<article class="pj p3" id="proj-truth" data-id="truth">
+<div class="pj-info"><div class="num" aria-hidden="true">03</div>
+<h3>AI Internet Truth Engine</h3>
+<p class="blurb">Checks online claims against live sources instead of trusting a model's memory.</p><p class="rel"></p>
+<dl class="ps"><div><dt>Problem solved</dt><dd>Claims online are hard to verify, and an AI answer on its own can be wrong.</dd></div>
+<div><dt>My implementation</dt><dd>An end-to-end pipeline grounds Gemini responses in live search results. A FastAPI REST endpoint serves it to a Streamlit front end. A source-credibility tagger and a bias classifier combine into a 0 to 100 Truth Score.</dd></div></dl>
+<ul class="tags"><li>Python</li><li>FastAPI</li><li>Streamlit</li><li>Google Gemini API</li></ul>
+<a class="gh" href="https://github.com/Vidushi-code/AI_Internet_Truth_Analyze" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a></div>
+<div class="pj-viz"><div class="vt">How a claim is checked</div><div class="stepper" id="st-truth"></div></div>
+</article>
+<p class="more">These are three of my 15 projects on GitHub. <a class="tlink" href="https://github.com/Vidushi-code?tab=repositories" target="_blank" rel="noopener">See all repositories</a></p>
+</div>
+</section>
+
+<!-- SIMULATION -->
+<section class="sx" id="demo" aria-labelledby="demo-h">
+<div class="wrap">
+<div class="eyebrow"><b>&#9679;</b> Live demo</div>
+<h2 class="sh" id="demo-h">High availability, <em>demonstrated.</em></h2>
+<p class="intro">An interactive simulation of my Highly Available Web Application on AWS. Stop a server and watch the load balancer and Auto Scaling Group react.</p>
+<div class="dash">
+<div class="dbar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span>web-auto-scaling</span><span class="sim-tag">Simulation, not a live AWS deployment</span></div>
+<div class="metrics"><div><span>Healthy servers</span><b id="m-h">2 of 2</b></div><div><span>Requests served</span><b id="m-t">0</b></div><div><span>Site status</span><b id="m-s">Online</b></div></div>
+<div class="dbody">
+<div class="board">
+<div class="node vis"><b>Visitor</b><span>browser</span></div>
+<div class="wire" aria-hidden="true"></div>
+<div class="node alb"><b>Application Load Balancer</b><span>HTTP port 80</span><span id="alb-state" style="color:var(--ok);font-weight:700;margin-top:8px">Sending traffic to 2 healthy servers</span></div>
+<div class="asg">
+<p><b>Auto Scaling Group</b> min 2, desired 2, max 3</p>
+<div class="server" id="srv-a" data-state="healthy"><div class="sname"><b>Server A</b><span class="badge">Healthy</span></div><small>EC2, Amazon Linux 2023, Apache</small><span class="cnt">Requests answered: <b>0</b></span><button type="button">Stop server A</button></div>
+<div class="server" id="srv-b" data-state="healthy"><div class="sname"><b>Server B</b><span class="badge">Healthy</span></div><small>EC2, Amazon Linux 2023, Apache</small><span class="cnt">Requests answered: <b>0</b></span><button type="button">Stop server B</button></div>
+</div>
+</div>
+<ol class="log" id="log" aria-live="polite" aria-label="Event log"></ol>
+</div>
+<p class="snote">The detection and launch times in this simulation are illustrative, not measured from AWS.</p>
+</div>
+</div>
+</section>
+
+<!-- 04 SKILLS -->
+<section class="sx" id="skills" aria-labelledby="skills-h">
+<div class="wrap">
+<div class="eyebrow"><b>04</b> Skills</div>
+<h2 class="sh" id="skills-h">Technical <em>skills.</em></h2>
+<p class="intro">Select a skill to see what I did with it and where it shows up.</p>
+<div class="sk-grid">
+<div class="sk" data-id="aws"><h3>Cloud &amp; AWS</h3><div class="chips" data-group="aws"></div></div>
+<div class="sk" data-id="tools"><h3>DevOps &amp; Containers</h3><div class="chips" data-group="tools"></div></div>
+<div class="sk" data-id="code"><h3>Programming &amp; Backend</h3><div class="chips" data-group="code"></div></div>
+<div class="sk" data-id="ai"><h3>AI &amp; Cloud Integration</h3><div class="chips" data-group="ai"></div></div>
+<div class="sk" data-id="fund"><h3>Computer Science Fundamentals</h3><div class="chips" data-group="fund"></div></div>
+</div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- 05 HACKATHONS -->
+<section class="sx" id="hackathons" aria-labelledby="hack-h">
+<div class="wrap">
+<div class="eyebrow"><b>05</b> Hackathons</div>
+<h2 class="sh" id="hack-h">Hackathons and <em>achievements.</em></h2>
+<p class="intro">Events where I built prototypes with a team. The three below are the ones I have certificates for on this page.</p>
+<div class="tl">
+<article class="ti"><div class="card"><div class="yr">2026</div><h3>AI for Bharat Hackathon</h3><p class="hmeta">AWS and Hack2skill, June 2026. Shortlisted for the Prototype Development Phase.</p>
+<p class="d">My team, NULL_POINTERS, built AI Skill Gap Navigator, an employability platform for students from Tier-2 and Tier-3 colleges. It reads a student's resume and GitHub profile, compares them with what a target role expects, finds the skill gaps and writes a personal learning roadmap.</p>
+<ul class="hstack" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>FastAPI (Python)</li><li>PostgreSQL</li><li>GitHub API</li><li>LLM APIs</li><li>Generative AI on AWS</li></ul>
+<ul class="hlearn"><li><b>Generative AI on AWS</b>Hands-on work with cloud-native AI tools built to scale.</li><li><b>Problem solving</b>Solutions shaped around real, local challenges in India.</li><li><b>Agile prototyping</b>From raw idea to a qualified prototype on a tight timeline.</li></ul>
+<div class="hact"><a class="btn-dl" href="certs/ai-bharat.jpg" target="_blank" rel="noopener" data-cert="aibharat">Download Certificate</a><a class="tlink" href="https://www.linkedin.com/in/vidushi-agarwal-tech/" target="_blank" rel="noopener">My LinkedIn posts</a></div></div></article>
+<article class="ti"><div class="card"><div class="yr">2026</div><h3>Cognizant Technoverse Hackathon</h3><p class="hmeta">National level, 2026</p>
+<p class="d">I worked on solution design, ML modeling and system architecture for our submitted project.</p>
+<div class="hact"><a class="btn-dl" href="certs/technoverse.jpg" target="_blank" rel="noopener" data-cert="technoverse">Download Certificate</a></div></div></article>
+<article class="ti"><div class="card"><div class="yr">2025</div><h3>Gen AI Exchange Hackathon</h3><p class="hmeta">Google Cloud and Hack2skill, certificate issued January 2026</p>
+<p class="d">Our prototype answered the problem statement "AI-Powered Marketplace Assistant for Local Artisans", applying generative AI to a real-world challenge.</p>
+<div class="hact"><a class="btn-dl" href="https://lnkd.in/gTqb3mpF" target="_blank" rel="noopener">Open Certificate Link</a></div></div></article>
+</div>
+</div>
+</section>
+
+<!-- 06 CERTIFICATES -->
+<section class="sx" id="certificates" aria-labelledby="cert-h">
+<div class="wrap">
+<div class="eyebrow"><b>06</b> Certificates</div>
+<h2 class="sh" id="cert-h">Certifications and <em>credentials.</em></h2>
+<p class="intro">Each certificate is available to download. Where the issuer offers a way to verify it, the entry links there.</p>
+<div class="cf" id="cf" role="group" aria-label="Filter certificates">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="cloud" aria-pressed="false">Cloud</button>
+<button type="button" data-f="ai" aria-pressed="false">AI</button>
+<button type="button" data-f="hack" aria-pressed="false">Hackathons</button>
+<button type="button" data-f="other" aria-pressed="false">Work and other</button>
+</div>
+<ul class="cl" id="cl"></ul>
+</div>
+</section>
+
+<!-- 07 EXPERIENCE -->
+<section class="sx" id="experience" aria-labelledby="exp-h">
+<div class="wrap">
+<div class="eyebrow"><b>07</b> Experience</div>
+<h2 class="sh" id="exp-h">Experience and <em>training.</em></h2>
+<div class="xl">
+<div class="xi"><div class="when">Jul to Sep 2026</div>
+<div><h3>IT and AI Intern, AnytimeInvest Services</h3><p class="meta">Delhi, remote. Overall grade A.</p><ul><li>Developed and tested REST APIs, debugging request and response issues in a collaborative team.</li><li>Wrote SQL queries for data validation and checking.</li></ul><p class="sm">The internship certificate also lists exposure to software development, database management, system integration, AI, automation, Databricks, API creation, RAG pipelines, testing and debugging.</p><a class="tlink" href="certs/internship.jpg" target="_blank" rel="noopener" data-cert="internship">Download internship certificate</a></div></div>
+<div class="xi"><div class="when">From Jul 2026</div>
+<div><h3>Infosys Springboard, Pragati: Path to Future</h3><p class="meta">Cohort 9</p><ul><li>A guided program from Infosys Springboard on building confidence, creativity and in-demand skills for a career in technology.</li><li>Sessions began on 1 July 2026 with Building Creative Confidence.</li></ul><p class="sm">I also completed Infosys Springboard courses in Azure Fundamentals, Adobe Experience Cloud and Introduction to Artificial Intelligence. Their certificates are listed above.</p></div></div>
+<div class="xi"><div class="when">2026</div>
+<div><h3>Tech4All Cloud Computing Training</h3><p class="meta">Cognizant Foundation India initiative, implemented by ICT Academy. One month.</p><ul><li>Hands-on AWS labs covering EC2, S3, IAM, VPC, CloudWatch and Elastic Load Balancing.</li><li>Launched and connected to EC2 virtual machines, and set up storage and access control with S3 and IAM.</li><li>Explored VPC networking, CloudWatch monitoring and load balancing to see how traffic is distributed across servers.</li></ul></div></div>
+<div class="xi"><div class="when">At college</div>
+<div><h3>CXI Technical Society</h3><p class="meta">Leadership</p><ul><li>Organized hackathons and TED Talk sessions.</li><li>Conducted peer code reviews.</li></ul></div></div>
+</div>
+</div>
+</section>
+
+<!-- 08 CONTACT -->
+<section class="sx contact" id="contact" aria-labelledby="contact-h">
+<div class="wrap">
+<div class="eyebrow"><b>08</b> Contact</div>
+<h2 class="sh" id="contact-h">Let's connect and build something <em>meaningful.</em></h2>
+<p class="csub">I'm currently exploring opportunities in Cloud Engineering, AWS, DevOps and Associate Application Consultant roles.</p>
+<div class="cgrid">
+<ul class="clist">
+<li><span class="k">Email</span><span><a href="mailto:agarwalvidushi0805@gmail.com" id="email">agarwalvidushi0805@gmail.com</a><button type="button" class="copybtn" id="copy">Copy</button> <span id="copied" role="status" style="font-size:14px"></span></span></li>
+<li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/vidushi-agarwal-tech/" target="_blank" rel="noopener">linkedin.com/in/vidushi-agarwal-tech</a></li>
+<li><span class="k">GitHub</span><a href="https://github.com/Vidushi-code" target="_blank" rel="noopener">github.com/Vidushi-code</a></li>
+<li><span class="k">LeetCode</span><a href="https://leetcode.com/u/Vidushiagawal" target="_blank" rel="noopener">leetcode.com/u/Vidushiagawal</a></li>
+<li><span class="k">Location</span><span class="v">Meerut, India</span></li>
+</ul>
+<div class="open"><h3>Open to</h3><p>Delhi NCR, hybrid and remote opportunities.</p>
+<div class="btns"><a class="btn pri" href="mailto:agarwalvidushi0805@gmail.com">Email me</a><a class="btn sec" href="Vidushi-Agarwal-Resume.pdf" target="_blank" rel="noopener" data-resume>Download My Resume</a></div></div>
+</div>
+<footer><span>Vidushi Agarwal</span><span>December 2026</span></footer>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* downloads: a real save for the owner, a plain link (opens the file) for everyone else */
+var DL=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){DL=d}).catch(function(){})}catch(e){}
+function saveFile(url,name,e){
+if(!DL)return;
+e.preventDefault();
+fetch(url).then(function(r){return r.blob()}).then(function(b){return DL.save({filename:name,data:b})}).catch(function(err){if(!err||err.code!=='declined')window.open(url,'_blank','noopener')});
+}
+[].forEach.call(document.querySelectorAll('[data-resume]'),function(a){a.addEventListener('click',function(e){saveFile('Vidushi-Agarwal-Resume.pdf','Vidushi-Agarwal-Resume.pdf',e)})});
+
+/* mobile menu */
+var menu=$('menu'),burger=$('burger');
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false')});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+/* role picker */
+var ROLES={
+all:{txt:"I'm a cloud fresher who builds on AWS and checks that it works. Pick a role above and I'll point you to the projects and skills that fit it.",p:[],s:[]},
+cloud:{txt:'Start with the load-balanced web setup on EC2 and the S3 backup tool. Both are on GitHub, and the backup tool uses an IAM user with only the access it needs.',p:['ha','backup'],s:['aws']},
+admin:{txt:'Look at the EC2, Auto Scaling, load balancer and security group setup, the IAM and S3 versioning work, and the CloudWatch and VPC labs from my Tech4All training. I hold the AWS Cloud Practitioner certification.',p:['ha','backup'],s:['aws']},
+devops:{txt:'I script AWS with Python and boto3, package apps with Docker, work in Linux and Git, and use User Data scripts to configure servers at launch. I know CI/CD basics and I am learning Kubernetes.',p:['ha','backup'],s:['tools','aws']},
+consultant:{txt:'I build and test REST APIs in Python and FastAPI, write SQL, worked in a team during my internship, and organized hackathons and TED Talk sessions at the CXI Technical Society.',p:['truth','ha'],s:['code','fund','ai']}
+};
+var rel={ha:'Good fit: load balancing, auto scaling and health checks',backup:'Good fit: S3, IAM and scripting AWS with Python',truth:'Good fit: REST APIs, Python and working with an AI service'};
+function pick(k){
+var r=ROLES[k];$('pitch').textContent=r.txt;
+[].forEach.call(document.querySelectorAll('.pj'),function(a){var m=r.p.indexOf(a.dataset.id)>-1;a.classList.toggle('match',m);a.querySelector('.rel').textContent=m?rel[a.dataset.id]:''});
+[].forEach.call(document.querySelectorAll('.sk'),function(a){a.classList.toggle('match',r.s.indexOf(a.dataset.id)>-1)});
+}
+$('rolesel').addEventListener('change',function(e){pick(e.target.value)});
+pick('all');
+
+/* failover simulation */
+var S={a:'healthy',b:'healthy'},N={a:0,b:0},t0=Date.now(),tick=0;
+var el={a:$('srv-a'),b:$('srv-b')},alb=$('alb-state'),logEl=$('log');
+var label={healthy:'Healthy',down:'Stopped',launching:'Launching a replacement'};
+function nm(k){return k==='a'?'Server A':'Server B'}
+function stamp(){return '+'+((Date.now()-t0)/1000).toFixed(1)+'s'}
+function log(msg,cls){
+var li=document.createElement('li');if(cls)li.className=cls;
+var t=document.createElement('span');t.className='t';t.textContent=stamp();li.appendChild(t);li.appendChild(document.createTextNode(msg));
+logEl.insertBefore(li,logEl.firstChild);while(logEl.children.length>6)logEl.removeChild(logEl.lastChild);
+}
+function render(){
+var h=['a','b'].filter(function(k){return S[k]==='healthy'});
+['a','b'].forEach(function(k){
+var s=el[k];s.dataset.state=S[k];
+s.querySelector('.badge').textContent=label[S[k]];
+s.querySelector('.cnt b').textContent=N[k];
+s.querySelector('button').disabled=h.length!==2;
+});
+$('m-h').textContent=h.length+' of 2';$('m-t').textContent=N.a+N.b;
+$('m-s').textContent=h.length===2?'Online':'Online, reduced capacity';
+if(h.length===2){alb.textContent='Sending traffic to 2 healthy servers';alb.style.color='var(--ok)'}
+else{alb.textContent='Only '+nm(h[0])+' is healthy, so it takes all traffic';alb.style.color='var(--bad)'}
+}
+function stop(k){
+if(S.a!=='healthy'||S.b!=='healthy')return;
+t0=Date.now();S[k]='down';render();log(nm(k)+' stopped.','bad');
+setTimeout(function(){log('Health check fails. The load balancer stops sending traffic to '+nm(k)+'.','bad')},1500);
+setTimeout(function(){S[k]='launching';render();log('The Auto Scaling Group launches a replacement to keep 2 servers running.')},3500);
+setTimeout(function(){S[k]='healthy';render();log('The replacement passes its health check. Traffic is shared by both servers again.','ok')},6500);
+}
+el.a.querySelector('button').addEventListener('click',function(){stop('a')});
+el.b.querySelector('button').addEventListener('click',function(){stop('b')});
+setInterval(function(){var h=['a','b'].filter(function(k){return S[k]==='healthy'});if(h.length){N[h[tick++%h.length]]++;render()}},700);
+log('Both servers pass their health checks. Traffic is shared between them.','ok');render();
+
+/* steppers */
+function stepper(id,steps){
+var box=$(id),cur=0;
+box.innerHTML='<div class="steps" role="group" aria-label="Steps"></div><div class="spanel" aria-live="polite"></div><div class="snav"><button type="button" class="prev">Previous</button><button type="button" class="next">Next</button></div>';
+var sb=box.querySelector('.steps'),pn=box.querySelector('.spanel'),pv=box.querySelector('.prev'),nx=box.querySelector('.next');
+steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1)+': '+s.t);b.addEventListener('click',function(){go(i)});sb.appendChild(b)});
+function go(i){
+cur=i;var s=steps[i];
+[].forEach.call(sb.children,function(b,j){if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+pn.innerHTML='';var h=document.createElement('h4');h.textContent=s.t;var p=document.createElement('p');p.textContent=s.b;pn.appendChild(h);pn.appendChild(p);
+if(s.c){var pre=document.createElement('pre');pre.textContent=s.c;pn.appendChild(pre)}
+pv.disabled=i===0;nx.disabled=i===steps.length-1;
+}
+pv.addEventListener('click',function(){go(cur-1)});nx.addEventListener('click',function(){go(cur+1)});go(0);
+}
+stepper('st-ha',[
+{t:'Launch Template',b:'Created web-template, which defines the Amazon Linux 2023 image and the t3.micro instance type that every server is built from.'},
+{t:'User Data script',b:'Each new server runs this script at first boot. It installs Apache, starts it, and writes a page that shows the server hostname.',c:'#!/bin/bash\ndnf install -y httpd\nsystemctl enable --now httpd\necho "<h1>Hello from server: $(hostname -f)</h1>" > /var/www/html/index.html'},
+{t:'Security group',b:'Configured the load balancer security group to allow inbound HTTP traffic on port 80.'},
+{t:'Load balancer',b:'Created Web LB, an internet-facing Application Load Balancer with an HTTP listener on port 80.'},
+{t:'Target group',b:'Created web-tg and registered two EC2 instances. Its health checks decide which servers may receive traffic.'},
+{t:'Auto Scaling Group',b:'Created web-auto-scaling with minimum 2, desired 2 and maximum 3 instances, linked to the Launch Template and the load balancer.'},
+{t:'Testing',b:'Opened the load balancer DNS name and saw the Hello from server page. Both targets showed healthy, and the group showed the right capacity limits.'}
+]);
+stepper('st-truth',[
+{t:'Claim comes in',b:'A user submits a claim through the Streamlit front end, which calls the FastAPI REST endpoint.'},
+{t:'Live search',b:'The pipeline searches the web for sources that discuss the claim.'},
+{t:'Grounded answer',b:'Gemini answers using those search results, rather than from its own memory alone.'},
+{t:'Credibility and bias',b:'A source-credibility tagger rates each source, and a bias classifier flags slanted ones.'},
+{t:'Truth Score',b:'The credibility and bias signals combine into a score from 0 to 100.'}
+]);
+
+/* backup terminal */
+var LINES=['$ python backup.py','Uploaded: file1.txt','Uploaded: file2.txt','Uploaded: notes.txt','file1.txt 9','file2.txt 9','notes.txt 9','Downloaded: notes.txt'];
+var run=$('run'),term=$('term'),tnote=$('tnote');
+run.addEventListener('click',function(){
+run.disabled=true;term.textContent='';var i=0;
+function next(){
+if(i>=LINES.length){tnote.textContent='Edit notes.txt and run it again: the S3 console then shows both the old and the new version of notes.txt.';run.textContent='Run it again';run.disabled=false;return}
+term.textContent+=(i?'\n':'')+LINES[i++];
+if(reduce)next();else setTimeout(next,320);
+}
+next();
+});
+
+/* skills explorer */
+var SK={
+aws:[
+['EC2','Launched web servers from a Launch Template with a User Data script, and connected to instances in my Tech4All labs.',['ha']],
+['S3','Created a private bucket, uploaded and restored files, and tested versioning.',['backup']],
+['IAM','Used a dedicated IAM user with limited S3 permissions and no console access, and practiced access control in labs.',['backup']],
+['VPC','Explored VPC networking in the Tech4All training labs.',[]],
+['Application Load Balancer','Built an Application Load Balancer with an HTTP listener and a target group with health checks.',['ha']],
+['Auto Scaling','Set a group to minimum 2, desired 2 and maximum 3 instances, tied to the load balancer.',['ha']],
+['CloudWatch','Explored CloudWatch monitoring in the Tech4All training labs.',[]]],
+tools:[
+['Docker','Dockerfiles, images, tags, Compose and container logs, with registries Docker Hub, GHCR and ECR.',[]],
+['Kubernetes','Foundational: pods, deployments and services. I am currently learning it.',[]],
+['Linux','Run Amazon Linux 2023 servers and wrote the Bash User Data script that configures them.',['ha']],
+['Git','Version control for all my projects, pushing and pulling with configured remotes.',['ha','backup','truth']],
+['GitHub','All my projects live on GitHub with READMEs and screenshots.',['ha','backup','truth']],
+['CI/CD concepts','I know the basics of CI/CD and am learning to apply them.',[]]],
+code:[
+['Python','Wrote the backup tool and the Truth Engine pipeline.',['backup','truth']],
+['Java','Used for REST APIs and object-oriented programming.',[]],
+['FastAPI','Served the Truth Engine through a FastAPI REST endpoint.',['truth']],
+['REST APIs','Developed and tested REST APIs during my internship, and built one in the Truth Engine.',['truth']],
+['SQL','Wrote MySQL queries for data validation and checking during my internship.',[]]],
+ai:[
+['Generative AI','Built prototypes in the AI for Bharat hackathon on AWS and the Gen AI Exchange Hackathon from Google Cloud.',['truth']],
+['Gemini API','Grounded Gemini answers in live search results in the Truth Engine.',['truth']],
+['AI-powered applications','Built the Truth Engine and hackathon prototypes that put AI models behind real interfaces.',['truth']]],
+fund:[
+['DSA','Solved 120+ problems on LeetCode.',[]],
+['OOP','Core part of my B.Tech coursework, applied in Java and Python.',[]],
+['DBMS','Core B.Tech coursework, applied in SQL work during my internship.',[]],
+['Operating Systems','Core B.Tech coursework, and day-to-day Linux use on AWS servers.',['ha']],
+['Computer Networks','Core B.Tech coursework, applied in VPC, load balancing and security group labs.',['ha']]]
+};
+var PN={ha:['Highly Available Web Application','proj-ha'],backup:['Local-to-Cloud File Backup','proj-backup'],truth:['AI Internet Truth Engine','proj-truth']};
+var det=$('detail'),cur=null;
+function showSkill(btn,d){
+if(cur)cur.setAttribute('aria-pressed','false');cur=btn;btn.setAttribute('aria-pressed','true');
+det.innerHTML='';var h=document.createElement('h3');h.textContent=d[0];var p=document.createElement('p');p.textContent=d[1];det.appendChild(h);det.appendChild(p);
+var u=document.createElement('p');u.className='used';
+if(d[2].length){u.appendChild(document.createTextNode('Shown in: '));d[2].forEach(function(k,i){var a=document.createElement('a');a.href='#'+PN[k][1];a.textContent=PN[k][0];u.appendChild(a);if(i<d[2].length-1)u.appendChild(document.createTextNode(', '))})}
+else u.textContent='Training and coursework rather than a project so far.';
+det.appendChild(u);
+}
+var first=null;
+Object.keys(SK).forEach(function(g){
+var c=document.querySelector('.chips[data-group="'+g+'"]');
+SK[g].forEach(function(d){var b=document.createElement('button');b.type='button';b.textContent=d[0];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){showSkill(b,d)});c.appendChild(b);if(!first)first=[b,d]});
+});
+showSkill(first[0],first[1]);
+
+/* certificates: text only, file opens only when the visitor clicks download */
+var CERTS=[
+{k:'aws',c:'cloud',tag:'Cloud Certification',t:'AWS Certified Cloud Practitioner (CLF-C02)',by:'Amazon Web Services',y:'2026, valid until Jun 2029',d:'Foundational certification covering core AWS services, security, architecture and pricing.',file:'certs/aws-ccp.jpg',id:'Validation number bcb35c43306e47e0974f84c108b0d1b4',v:'https://aws.amazon.com/verification',vl:'Verify with AWS'},
+{k:'azure',c:'cloud',tag:'Course completion',t:'Azure Fundamentals: Cloud Computing',by:'Infosys Springboard',y:'2026',d:'Course completion covering Microsoft Azure fundamentals and core cloud computing concepts.',file:'certs/azure.jpg',v:'https://verify.onwingspan.com',vl:'Verify (scan the QR code on the certificate)'},
+{k:'oracle',c:'ai',tag:'AI Certification',t:'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',by:'Oracle',y:'2025, valid until Oct 2027',d:'Foundation-level certification in AI and machine learning concepts on Oracle Cloud Infrastructure.',pend:true,li:true},
+{k:'kaggle',c:'ai',tag:'Course completion',t:'5-Day AI Agents Intensive Course with Google',by:'Kaggle and Google',y:'2025',d:'Intensive course on AI agent design, orchestration and multi-agent systems.',file:'certs/kaggle-agents.jpg'},
+{k:'infosysai',c:'ai',tag:'Course completion',t:'Introduction to Artificial Intelligence',by:'Infosys Springboard',y:'2026',d:'Course completion covering the fundamentals of artificial intelligence.',file:'certs/infosys-ai.jpg',v:'https://verify.onwingspan.com',vl:'Verify (scan the QR code on the certificate)'},
+{k:'aibharat',c:'hack',tag:'Hackathon',t:'AI for Bharat Hackathon 2026',by:'AWS and Hack2skill',y:'2026',d:'Shortlisted for the Prototype Development Phase with AI Skill Gap Navigator.',file:'certs/ai-bharat.jpg',id:'Certificate ID 2026H2S04AIFB-P01292'},
+{k:'technoverse',c:'hack',tag:'Hackathon',t:'Cognizant Technoverse Hackathon 2026',by:'Cognizant',y:'2026',d:'National-level hackathon. Worked on solution design, ML modeling and system architecture.',file:'certs/technoverse.jpg',id:'Certificate ID SUPERSET-62630-7A010'},
+{k:'genai',c:'hack',tag:'Hackathon',t:'Gen AI Exchange Hackathon',by:'Google Cloud and Hack2skill',y:'2025',d:'Took part in building an AI-powered marketplace assistant for local artisans.',link:'https://lnkd.in/gTqb3mpF',id:'Certificate ID 2025H2S08GH-P702316'},
+{k:'adobe',c:'other',tag:'Course completion',t:'Adobe Experience Cloud - Suite',by:'Infosys Springboard',y:'2026',d:'Course completion covering the Adobe Experience Cloud suite.',file:'certs/adobe.jpg',v:'https://verify.onwingspan.com',vl:'Verify (scan the QR code on the certificate)'},
+{k:'internship',c:'other',tag:'Work experience',t:'Internship certificate, IT and AI Intern',by:'AnytimeInvest Services Pvt. Ltd.',y:'Jul to Sep 2026',d:'Internship completed with overall grade A, working on REST APIs and SQL.',file:'certs/internship.jpg'}
+];
+var byKey={};CERTS.forEach(function(c){byKey[c.k]=c});
+function fname(c){return 'Vidushi-Agarwal-'+c.t.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+c.file.slice(c.file.lastIndexOf('.'))}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var cl=$('cl');
+CERTS.forEach(function(c){
+var li=mk('li','cr');li.dataset.c=c.c;
+var main=mk('div');
+var meta=mk('div','meta');meta.appendChild(mk('span','tag t-'+c.c,c.tag));meta.appendChild(mk('span','yrs',c.y));main.appendChild(meta);
+main.appendChild(mk('h3',null,c.t));
+var iss=mk('p','iss');iss.appendChild(document.createTextNode('Issuer: '));iss.appendChild(mk('b',null,c.by));main.appendChild(iss);
+main.appendChild(mk('p','dsc',c.d));
+if(c.id)main.appendChild(mk('p','cid',c.id));
+li.appendChild(main);
+var act=mk('div','act');
+if(c.file){var a=mk('a','btn-dl','Download Certificate');a.href=c.file;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Download certificate: '+c.t);a.addEventListener('click',function(e){saveFile(c.file,fname(c),e)});act.appendChild(a)}
+else if(c.link){var b=mk('a','btn-dl','Open Certificate Link');b.href=c.link;b.target='_blank';b.rel='noopener';act.appendChild(b)}
+else act.appendChild(mk('span','pend','Certificate file to be connected'));
+if(c.v){var v=mk('a','tlink',c.vl);v.href=c.v;v.target='_blank';v.rel='noopener';act.appendChild(v)}
+if(c.li){var l=mk('a','tlink','See on LinkedIn');l.href='https://www.linkedin.com/in/vidushi-agarwal-tech/';l.target='_blank';l.rel='noopener';act.appendChild(l)}
+li.appendChild(act);cl.appendChild(li);
+});
+$('cf').addEventListener('click',function(e){
+var b=e.target.closest('button');if(!b)return;
+[].forEach.call($('cf').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+[].forEach.call(cl.children,function(r){r.hidden=!(b.dataset.f==='all'||r.dataset.c===b.dataset.f)});
+});
+[].forEach.call(document.querySelectorAll('[data-cert]'),function(a){a.addEventListener('click',function(e){var c=byKey[a.dataset.cert];if(c&&c.file)saveFile(c.file,fname(c),e)})});
+
+/* copy email */
+var msg=$('copied');
+$('copy').addEventListener('click',function(){
+var addr=$('email').textContent;
+try{navigator.clipboard.writeText(addr).then(function(){msg.textContent='Copied.'},function(){msg.textContent='Select the address and copy it.'})}
+catch(e){msg.textContent='Select the address and copy it.'}
+});
+
+/* progress, active section, reveal */
+var bar=$('prog'),de=document.documentElement;
+function sp(){var m=de.scrollHeight-de.clientHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,de.scrollTop/m):0)+')'}
+window.addEventListener('scroll',sp,{passive:true});sp();
+if('IntersectionObserver' in window){
+var links={};[].forEach.call(menu.querySelectorAll('a'),function(a){links[a.getAttribute('href').slice(1)]=a});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+Object.keys(links).forEach(function(k){var x=$(k);if(x)so.observe(x)});
+if(!reduce){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t)})},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+[].forEach.call(document.querySelectorAll('.sh,.intro,.about .txt,.edu,.pj-info,.pj-viz,.dash,.sk,.detail,.ti,.cf,.cl,.xi,.cgrid>*,.csub'),function(t){var i=[].indexOf.call(t.parentNode.children,t);t.style.transitionDelay=Math.min(i%4,3)*70+'ms';t.addEventListener('transitionend',function(){t.style.transitionDelay=''},{once:true});t.classList.add('rv');io.observe(t)});
+}}
+})();
+</script>
+</body>
+</html>
